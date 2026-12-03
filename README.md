@@ -27,7 +27,7 @@
 | **Inteligencia Artificial** | Google Gemini API (Visión Multimodal con esquema JSON estructurado) + Groq API (Inferencia rápida de recomendaciones) |
 | **Servicios Externos** | OpenWeatherMap API (Telemetría climática), Brevo API (Envío transaccional OTP) |
 | **Base de Datos** | MySQL 8 (Procedimientos almacenados, integridad referencial y auto-migración segura) |
-| **Infraestructura Cloud** | Vercel (Frontend CI/CD), Render (Backend Node.js), Aiven (MySQL Cloud) |
+| **Infraestructura Cloud** | Vercel (Frontend CI/CD), Render (Backend Node.js), Aiven (MySQL Cloud) | Se modifico y se unio el backend y base de datos en Alwaysdata
 
 ---
 
