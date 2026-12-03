@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const verificarToken = require('../middlewares/authMiddleware');
 const { 
     obtenerClima,
     registrarAnalisis, 
@@ -10,8 +11,10 @@ const {
 
 router.get('/clima', obtenerClima);
 router.get('/compatibilidad', obtenerCompatibilidadZona);
-router.post('/', registrarAnalisis);
-router.get('/', obtenerHistorial);
-router.delete('/:id', eliminarAnalisis);
+
+// Rutas privadas protegidas por JWT
+router.post('/', verificarToken, registrarAnalisis);
+router.get('/', verificarToken, obtenerHistorial);
+router.delete('/:id', verificarToken, eliminarAnalisis);
 
 module.exports = router;

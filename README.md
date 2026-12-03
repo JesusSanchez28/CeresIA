@@ -103,6 +103,6 @@ npm run dev
 Franklin Jesús Sánchez Ruiz
 Luis Gerardo Rico Camelo
 
-**Tecnólogo en Análisis y Desarrollo / Técnico en Programación de Software — SENA (CBA Facatativá)**
+**/Técnico en Programación de Software — SENA (CBA Facatativá)**
 
 **GitHub: @JesusSanchez28**

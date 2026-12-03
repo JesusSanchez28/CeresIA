@@ -44,7 +44,7 @@ function HistorialAnalisis({ usuario }) {
     useEffect(() => {
         if (!usuario?.id_usuario) return;
         setCargando(true);
-        api.get(`/analisis?id_usuario=${usuario.id_usuario}`)
+        api.get('/analisis')
             .then((res) => {
                 setHistorial(Array.isArray(res.data) ? res.data : []);
             })

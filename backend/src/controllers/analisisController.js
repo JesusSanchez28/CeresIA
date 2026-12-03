@@ -44,8 +44,12 @@ const obtenerClima = async (req, res) => {
 };
 
 const registrarAnalisis = async (req, res) => {
+    const id_usuario = req.usuario?.id_usuario;
+    if (!id_usuario) {
+        return res.status(401).json({ error: 'Usuario no autenticado.' });
+    }
+
     const {
-        id_usuario,
         imagen_base64,
         mime_type,
         latitud,
@@ -86,7 +90,7 @@ const registrarAnalisis = async (req, res) => {
 
                 const spQuery = 'CALL sp_registrar_analisis_completo(?, ?, ?, ?, ?, ?, ?, ?, ?)';
                 const values = [
-                    id_usuario || 1,
+                    id_usuario,
                     idPlantaFinal,
                     ubicacion,
                     imagen_url,
@@ -170,10 +174,10 @@ const registrarAnalisis = async (req, res) => {
 };
 
 const obtenerHistorial = (req, res) => {
-    const { id_usuario } = req.query;
+    const id_usuario = req.usuario?.id_usuario;
 
     if (!id_usuario) {
-        return res.status(400).json({ error: 'Se requiere el id_usuario para consultar su historial.' });
+        return res.status(401).json({ error: 'Usuario no autenticado.' });
     }
 
     const query = `
@@ -239,20 +243,29 @@ const obtenerCompatibilidadZona = async (req, res) => {
 
 const eliminarAnalisis = (req, res) => {
     const { id } = req.params;
+    const id_usuario = req.usuario?.id_usuario;
+
+    if (!id_usuario) {
+        return res.status(401).json({ error: 'Usuario no autenticado.' });
+    }
     if (!id) {
         return res.status(400).json({ error: 'Se requiere el ID del análisis.' });
     }
 
-    db.query('DELETE FROM analisis_completo WHERE id_analisis_completo = ?', [id], (err, result) => {
-        if (err) {
-            console.error('Error al eliminar análisis:', err);
-            return res.status(500).json({ error: 'No se pudo eliminar el registro de la base de datos.' });
+    db.query(
+        'DELETE FROM analisis_completo WHERE id_analisis_completo = ? AND id_usuario = ?',
+        [id, id_usuario],
+        (err, result) => {
+            if (err) {
+                console.error('Error al eliminar análisis:', err);
+                return res.status(500).json({ error: 'No se pudo eliminar el registro de la base de datos.' });
+            }
+            if (result.affectedRows === 0) {
+                return res.status(404).json({ error: 'El análisis no existe o no pertenece a tu cuenta.' });
+            }
+            res.json({ mensaje: 'Análisis eliminado correctamente.' });
         }
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ error: 'El análisis no existe o ya fue eliminado.' });
-        }
-        res.json({ mensaje: 'Análisis eliminado correctamente.' });
-    });
+    );
 };
 
 module.exports = {
